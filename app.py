@@ -5,7 +5,6 @@ import matplotlib.pyplot as plt
 import numpy as np
 from sklearn.preprocessing import StandardScaler # Import StandardScaler
 
-<<<<<<< HEAD
 # Add at the top after imports
 try:
     data = pd.read_csv('creditcard.csv')
@@ -13,8 +12,6 @@ except FileNotFoundError:
     data = None
 
 
-=======
->>>>>>> b2bb132b54e85a8ff6d82c7af8afa01ef7c96a3c
 st.title("Credit Card Fraud Detection Dashboard")
 
 st.write("""
@@ -57,7 +54,6 @@ except NameError:
     st.warning("Data not loaded. Please load the creditcard.csv file in your environment.")
 
 
-<<<<<<< HEAD
 # st.header("Model Comparison")
 # # Assuming 'results' and plotting code are available from previous steps
 # # In a real Streamlit app, you would generate or load the results and plot here.
@@ -91,41 +87,39 @@ except NameError:
 
 # except NameError:
 #     st.warning("Model comparison results or plotting code not available. Please ensure 'results' and 'fig' are generated.")
-=======
-st.header("Model Comparison")
+#st.header("Model Comparison")
 # Assuming 'results' and plotting code are available from previous steps
 # In a real Streamlit app, you would generate or load the results and plot here.
 # For the purpose of generating the code, we will assume 'results' and plotting code are available.
 
-try:
-    st.write("Comparison of different classification models based on various metrics:")
+# try:
+#     st.write("Comparison of different classification models based on various metrics:")
 
-    metrics = ["Accuracy", "Precision", "Recall", "F1 Score"]
-    models = list(results.keys())
+#     metrics = ["Accuracy", "Precision", "Recall", "F1 Score"]
+#     models = list(results.keys())
 
-    x = np.arange(len(models))
-    width = 0.15
+#     x = np.arange(len(models))
+#     width = 0.15
 
-    fig, ax = plt.subplots(2, 2, figsize=(14, 10))
-    fig.suptitle('Model Comparison', fontsize=16)
+#     fig, ax = plt.subplots(2, 2, figsize=(14, 10))
+#     fig.suptitle('Model Comparison', fontsize=16)
 
-    for i, metric in enumerate(metrics):
-        row = i // 2
-        col = i % 2
-        ax[row, col].bar(x + i*width, [results[model][metric] for model in models], width, label=metric)
-        ax[row, col].set_ylabel(metric)
-        ax[row, col].set_title(f'{metric} Comparison')
-        ax[row, col].set_xticks(x + width*(len(metrics)-1)/2) # Adjust xticks to center the labels
-        ax[row, col].set_xticklabels(models, rotation=45, ha='right')
-        ax[row, col].legend()
+#     for i, metric in enumerate(metrics):
+#         row = i // 2
+#         col = i % 2
+#         ax[row, col].bar(x + i*width, [results[model][metric] for model in models], width, label=metric)
+#         ax[row, col].set_ylabel(metric)
+#         ax[row, col].set_title(f'{metric} Comparison')
+#         ax[row, col].set_xticks(x + width*(len(metrics)-1)/2) # Adjust xticks to center the labels
+#         ax[row, col].set_xticklabels(models, rotation=45, ha='right')
+#         ax[row, col].legend()
 
-    plt.tight_layout(rect=[0, 0.03, 1, 0.95])
-    # Display the figure using st.pyplot()
-    st.pyplot(fig)
+#     plt.tight_layout(rect=[0, 0.03, 1, 0.95])
+#     # Display the figure using st.pyplot()
+#     st.pyplot(fig)
 
-except NameError:
-    st.warning("Model comparison results or plotting code not available. Please ensure 'results' and 'fig' are generated.")
->>>>>>> b2bb132b54e85a8ff6d82c7af8afa01ef7c96a3c
+# except NameError:
+#     st.warning("Model comparison results or plotting code not available. Please ensure 'results' and 'fig' are generated.")
 
 
 st.header("Model Inference")
